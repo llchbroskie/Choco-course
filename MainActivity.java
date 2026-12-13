@@ -149,14 +149,15 @@ public class MainActivity extends Activity {
             boolean pi = Math.abs(choc - 3.14) < 1e-9;
             String wholeText = String.format(Locale.FRANCE, "%.0f", whole);
             String changeText = fmt(change) + " " + sign;
+            String larp = num(amount) == 333 ? t("ларп ", "larp ") : "";
             if (!amount.isEmpty() && num(amount) == 0) {
                 result.setText(t("бомж", "hobo"));
             } else if (pi) {
-                result.setText("= " + fmt(count) + t(" круглых шок.", " round choc.")
-                        + "\n\n" + wholeText + t(" к. шок.\n(сдача: ", " r. choc.\n(change: ")
+                result.setText("= " + fmt(count) + t(" круглых ", " round ") + larp + t("шок.", "choc.")
+                        + "\n\n" + wholeText + t(" к. ", " r. ") + larp + t("шок.\n(сдача: ", "choc.\n(change: ")
                         + changeText + ")");
             } else {
-                result.setText("= " + fmt(count) + t(" шок.", " choc.")
+                result.setText("= " + fmt(count) + " " + larp + t("шок.", "choc.")
                         + "\n\n" + t("Целых: ", "Whole: ") + wholeText
                         + "\n" + t("Сдача: ", "Change: ") + changeText);
             }
