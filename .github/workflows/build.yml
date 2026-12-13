@@ -13,6 +13,8 @@ jobs:
           mkdir -p src/main/java
           cp MainActivity.java src/main/java/
           cp AndroidManifest.xml src/main/
+          mkdir -p src/main/res/mipmap-xxxhdpi
+          cp icon.png src/main/res/mipmap-xxxhdpi/ic_launcher.png
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: chocokurs-apk, path: build/outputs/apk/debug/*.apk }
